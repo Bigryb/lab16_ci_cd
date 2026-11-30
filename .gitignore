@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+artifacts/
+*.pyc
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,21 @@
+FROM ros:jazzy-ros-base
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TURTLEBOT3_MODEL=burger
+ENV LIBGL_ALWAYS_SOFTWARE=1
+ENV PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y \
+    ros-jazzy-ros-gz \
+    ros-jazzy-gz-tools-vendor \
+    ros-jazzy-turtlebot3-gazebo \
+    python3-pytest \
+    xvfb \
+    xauth \
+    libgl1-mesa-dri \
+    libegl-mesa0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+CMD ["bash"]
